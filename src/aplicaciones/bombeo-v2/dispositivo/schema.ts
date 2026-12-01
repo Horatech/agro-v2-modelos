@@ -199,6 +199,18 @@ export interface IDispositivoBombeoV2 {
   nombreArrancadores?: {
     [numero: number]: string;
   };
+  modeloArrancadores?: {
+    [numero: number]: "SSW06" | "SSW07" | "SSW900" | "CFW11" | "";
+  };
+  /**
+   * Multiplicador que se aplica al parsear corrienteMotor, corrienteFaseR/S/T y potenciaSalida
+   * de un arrancador SSW06. Los SSW06 de 820 A o más reportan con resolución 1 A / 1 kW en lugar
+   * de 0.1 A / 0.1 kW, por lo que hay que configurar 10 para normalizarlos al resto.
+   * undefined o 1 = sin cambios.
+   */
+  multiplicadorCorrienteArrancadores?: {
+    [numero: number]: 1 | 10;
+  };
   sensorRpm?: {
     // el string es el objectId del sensor de rpm vinculado a la bomba del numero
     [numero: number]: string;

@@ -28,4 +28,10 @@ export interface IReporteBombeoArrancadorV2 {
   contHorasHabilitado?: number;
   contHorasKWH?: number;
   contHorasMWH?: number;
+  /**
+   * Multiplicador ya aplicado a corrienteMotor, corrienteFaseR/S/T y potenciaSalida
+   * (ver IDispositivoBombeoV2.multiplicadorCorrienteArrancadores). Si existe, el reporte
+   * ya está normalizado y no debe volver a escalarse.
+   */
+  multiplicadorCorriente?: number;
 }
